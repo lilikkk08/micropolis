@@ -1,6 +1,11 @@
 import os
+from datetime import date, timedelta
+from secrets import token_urlsafe
 from app.agent.calculator import decide
 from app.agent.prompts import coverage_prompt
+from app.config.products import DAYS
+from app.generators.policy_docx import document
+from app.utils.helpers import money
 
 def coverage(state):
     result = state["offer"]
@@ -27,3 +32,23 @@ def coverage(state):
 
 def calculate(state):
     return {"result": decide(state["policy"], state["event"], state["happened"], state["damage"])}
+
+def describe(state):
+    result = state["result"]
+    status = (f'Выплата составит {money(result["amount"])}.'
+              if result["approved"] else "По этому событию выплата не предусмотрена.")
+    clause = result["citations"][0]
+    return {"result": {**result, "explanation": f'{status} Основание: пункт {clause["clause"]}.',
+                       "image_analysis": state.get("image_analysis")}}
+
+def prepare_policy(state):
+    data = state["result"]
+    start = date.fromisoformat(state["start"])
+    return {"policy": dict(id=state["request_id"], product=data["id"], name=data["name"],
+                           premium=data["premium"], limit=data["limit"], deductible=0,
+                           start=start.isoformat(), end=(start + timedelta(days=DAYS - 1)).isoformat(),
+                           version="2.0", terms=data["terms"], coverage=data["coverage"],
+                           explanation=data["explanation"], claim_key=token_urlsafe(24))}
+
+def render_policy(state):
+    return {"docx": document(state["policy"])}

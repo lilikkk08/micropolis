@@ -64,25 +64,6 @@ function renderProducts(products) {
   }
 }
 
-function renderPolicies(policies) {
-  items.replaceChildren();
-  if (!policies.length) {
-    link(items, 'Перейти в корзину', '/ui/cart.html');
-    return;
-  }
-  for (const policy of policies) {
-    const article = append(items, 'article', '', 'wrap');
-    append(article, 'h2', policy.name);
-    append(article, 'p', policy.id);
-    append(article, 'p', policy.start + ' — ' + policy.end);
-    if (policy.paid) append(article, 'p', 'Выплата уже одобрена.');
-    const actions = append(article, 'div', '', 'actions');
-    link(actions, 'Скачать полис DOCX', policy.docx_url);
-    link(actions, 'Проверить событие', '/ui/claim.html?policy=' + policy.id);
-  }
-}
-
 run(async () => {
-  if (page === 'checkout') renderPolicies(await api('/policies'));
-  else renderProducts(await api(page === 'catalog' ? '/products' : '/cart'));
+  renderProducts(await api(page === 'catalog' ? '/products' : '/cart'));
 });

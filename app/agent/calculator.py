@@ -10,7 +10,7 @@ def decide(policy, event, happened, damage):
         clauses = ["1"]
     elif policy["paid"]:
         clauses = ["5"]
-    elif event not in ("drop", "liquid"):
+    elif event not in policy.get("coverage", ("drop", "liquid")):
         clauses = ["3"]
     else:
         amount = max(0, min(damage, policy["limit"]) - policy["deductible"])

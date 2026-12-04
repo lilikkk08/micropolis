@@ -27,6 +27,11 @@ class PolicyTest(ApiTestCase):
             xml = docx.read("word/document.xml").decode()
             self.assertIn(policy["terms"]["3"], xml)
             self.assertIn(policy["id"], xml)
+        self.assertTrue((self.storage / "policies" / (policy["id"] + ".docx")).exists())
+        qr = self.client.get(policy["qr_url"])
+        self.assertEqual(qr.headers["content-type"], "image/png")
+        self.assertTrue(qr.content.startswith(b"\x89PNG"))
+        self.assertNotIn("claim_key", policy)
 
 class MigrationTest(unittest.TestCase):
     def test_legacy_registry_keeps_decision(self):

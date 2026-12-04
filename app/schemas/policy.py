@@ -18,3 +18,4 @@ class PolicyView(BaseModel):
     terms: dict[str, str]
     paid: bool
     docx_url: str
+    qr_url: str

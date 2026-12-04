@@ -6,3 +6,7 @@ nav a:focus-visible{outline-color:#a6e9a1}
 .form-panel{max-width:680px}
 .grid article .actions{align-items:center}
 .grid article details{margin-top:16px}
+textarea{font:inherit;width:100%;padding:10px;border:1px solid #81958b;border-radius:8px;resize:vertical}
+.qr-panel img{display:block;width:min(224px,100%);height:auto;margin:12px 0}
+.photo-preview{display:block;width:auto;max-width:100%;max-height:210px;margin-top:12px;border-radius:8px}
+.consent input{width:auto;margin-right:8px}
