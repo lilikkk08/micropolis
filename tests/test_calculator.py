@@ -3,8 +3,10 @@ import unittest
 from datetime import date, timedelta
 from pathlib import Path
 
+
 from app.agent.graph import claim_graph
 from app.config.products import TERMS
+
 
 class TestCalculator(unittest.TestCase):
     def test_forty_verdicts(self):
